@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Salshabilla Firdayanti — Portofolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Header Minimalis -->
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#beranda" class="logo">S<span>F</span></a>
+        <nav class="nav" aria-label="Navigasi utama">
+          <a href="#tentang">Tentang</a>
+          <a href="#karya">Karya</a>
+          <a href="#kontak">Kontak</a>
+        </nav>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-btn"
+          aria-label="Ganti tema warna"
+          title="Ganti Mode Terang/Gelap"
+        >
+          🌓
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- Hero Ringkas -->
+      <section id="beranda" class="hero">
+        <div class="hero-text">
+          <p class="eyebrow">NIM 2405348 • Pendidikan Multimedia UPI</p>
+          <h1>Salshabilla Firdayanti</h1>
+          <p class="lead">
+            Mahasiswa S1 Pendidikan Multimedia (angkatan 2024) di UPI Kampus
+            Cibiru yang merancang media pembelajaran digital lintas bidang mulai
+            dari desain visual, animasi, audio-video, hingga aplikasi
+            interaktif.
+          </p>
+          <div class="hero-actions">
+            <a href="#karya" class="btn btn-primary">Lihat 7 Karya</a>
+            <button type="button" id="copy-id-btn" class="btn btn-ghost">
+              Salin NIM & Prodi
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-photo">
+          <img
+            src="assets/IMG_6320 (1).png"
+            alt="Salshabilla Firdayanti"
+            onerror="this.parentElement.style.display = 'none'"
+          />
+        </div>
+      </section>
+
+      <!-- Tentang & Skills dalam Tab Interaktif -->
+      <section id="tentang" class="section">
+        <div class="section-head">
+          <h2>Profil & Kompetensi</h2>
+          <div class="tab-switch" role="tablist" aria-label="Profil dan kompetensi">
+            <button
+              type="button"
+              class="tab-btn active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="tab-about"
+              data-tab="tab-about"
+            >
+              Tentang Saya
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="tab-skills"
+              data-tab="tab-skills"
+            >
+              Skills & Tools
+            </button>
+          </div>
+        </div>
+
+        <div id="tab-about" class="tab-panel active card" role="tabpanel">
+          <div class="about-flex">
+            <img
+              src="assets/profile-upi.png"
+              alt="Salshabilla Firdayanti UPI"
+              class="avatar"
+              onerror="this.style.display = 'none'"
+            />
+            <div>
+              <p>
+                Terbiasa memadukan kreativitas desain dengan pemecahan masalah
+                berbasis kebutuhan pengguna melalui berbagai proyek praktikum
+                dan kolaborasi tim.
+              </p>
+              <div class="pill-row">
+                <span class="pill">Digital Media</span>
+                <span class="pill">Desain & UI/UX</span>
+                <span class="pill">Komputasi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="tab-skills" class="tab-panel card" role="tabpanel" hidden>
+          <div class="skills-split">
+            <div>
+              <h3>Keahlian Utama</h3>
+              <ul class="clean-list">
+                <li>
+                  <strong>Ilustrasi & Nirmana</strong> — Tata letak, irama
+                  visual, dan ilustrasi karakter.
+                </li>
+                <li>
+                  <strong>Fotografi & Videografi</strong> — Visual
+                  storytelling dan produksi video edukasi.
+                </li>
+                <li>
+                  <strong>Editing Foto & Video</strong> — Penyuntingan,
+                  motion graphics, dan audio.
+                </li>
+                <li>
+                  <strong>Desain & UI/UX</strong> — Identitas brand,
+                  publikasi event, dan antarmuka aplikasi.
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h3>Tools</h3>
+              <div class="pill-row" id="tools-container"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Galeri Karya Interaktif -->
+      <section id="karya" class="section">
+        <div class="section-head">
+          <h2>Karya Terkurasi</h2>
+          <input
+            type="search"
+            id="search-input"
+            class="search-box"
+            placeholder="Cari judul atau tools (misal: Figma, Animasi)..."
+            aria-label="Cari karya"
+          />
+        </div>
+
+        <div class="filter-row" id="filter-row" role="tablist" aria-label="Filter kategori karya">
+          <button type="button" class="chip active" data-cat="all">
+            Semua
+          </button>
+          <button type="button" class="chip" data-cat="desain">
+            Desain & Nirmana
+          </button>
+          <button type="button" class="chip" data-cat="animasi">
+            Animasi & Video
+          </button>
+          <button type="button" class="chip" data-cat="aplikasi">
+            Aplikasi & Game
+          </button>
+        </div>
+
+        <div class="grid" id="works-grid"></div>
+        <p id="empty-state" class="empty-msg" hidden>
+          Tidak ada karya yang cocok dengan pencarianmu.
+        </p>
+      </section>
+
+      <!-- Kontak Sederhana -->
+      <section id="kontak" class="section">
+        <div class="card contact-card">
+          <div>
+            <h2>Call Me!</h2>
+            <p class="muted">
+              089646625077 • @salshabilla_17 • salshabillafirdayanti@gmail.com
+            </p>
+          </div>
+          <button type="button" id="copy-id-btn-2" class="btn btn-primary">
+            Salin Identitas
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer container">
+      <span>© 2026 Salshabilla Firdayanti</span>
+      <a href="#beranda">Ke atas ↑</a>
+    </footer>
+
+    <!-- Modal Detail Karya + Slider Foto -->
+    <dialog id="work-modal" class="modal" aria-labelledby="m-title">
+      <div class="modal-inner">
+        <button
+          type="button"
+          id="close-modal"
+          class="close-btn"
+          aria-label="Tutup modal"
+        >
+          ✕
+        </button>
+
+        <div class="slider-wrap" id="slider-wrap">
+          <img id="m-img" src="" alt="" class="modal-img" />
+          <button
+            type="button"
+            id="slide-prev"
+            class="slide-nav prev"
+            aria-label="Foto sebelumnya"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            id="slide-next"
+            class="slide-nav next"
+            aria-label="Foto berikutnya"
+          >
+            ›
+          </button>
+          <div class="slide-dots" id="slide-dots"></div>
+        </div>
+
+        <div class="modal-content">
+          <span id="m-cat" class="eyebrow"></span>
+          <h3 id="m-title"></h3>
+          <p id="m-role" class="muted"></p>
+          <p id="m-desc" class="modal-desc"></p>
+          <div id="m-tools" class="pill-row"></div>
+          <div id="m-link-wrap" class="modal-footer"></div>
+        </div>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
