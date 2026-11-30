@@ -108,11 +108,11 @@ const works = [
     title: "Fotografi",
     role: "Fotografi & Visual Storytelling",
     images: [
-      "assets/1.JPG",
-      "assets/2.JPG",
-      "assets/3-.JPG",
-      "assets/4.JPG",
-      "assets/5.JPG",
+      "assets/1.jpg",
+      "assets/2.jpg",
+      "assets/3-.jpg",
+      "assets/4.jpg",
+      "assets/5.jpg",
     ],
     gradient: "linear-gradient(135deg, #1e40af, #0ea5e9)",
     summary:
